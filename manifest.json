@@ -1,0 +1,19 @@
+{
+  "name": "Korean Dictionary • Dunindu",
+  "short_name": "Korean Dict",
+  "description": "Korean - Sinhala Dictionary",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#050811",
+  "theme_color": "#050811",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "192x192 512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
