@@ -140,8 +140,7 @@
   </iframe>
 
   <script>
-    // 👇 ඔබේ Google Apps Script Web App URL එක පහත උද්ධෘත ("") ඇතුළට Paste කරන්න
-    const APPS_SCRIPT_URL = "ඔබේ_WEB_APP_URL_එක_මෙතැනට_PASTE_කරන්න";
+    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwnXLy64SL3b3yw8RSJRWkvnJmags1Ua6zDJRwIvZeDwMYCRYJEZZXd-HnZCMjo9LBS/exec";
 
     const frame = document.getElementById('appFrame');
     const splash = document.getElementById('splash');
@@ -155,9 +154,9 @@
         splash.classList.add('hide');
         setTimeout(() => { splash.style.display = 'none'; }, 400);
       });
-      // Fallback hide after 4.5s in case load event is delayed
       setTimeout(() => {
         splash.classList.add('hide');
+        setTimeout(() => { splash.style.display = 'none'; }, 400);
       }, 4500);
     }
 
