@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>Korean Dictionary • Dunindu</title>
+  <meta name="theme-color" content="#050811">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Korean Dict">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/svg+xml" href="icon.svg">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      height: 100dvh;
+      background: #050811;
+      overflow: hidden;
+      font-family: system-ui, -apple-system, sans-serif;
+      color: #F8FAFC;
+    }
+    #appFrame {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      height: 100dvh;
+      border: none;
+      display: block;
+      background: #050811;
+    }
+    #splash {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: radial-gradient(circle at 20% 15%, rgba(99, 102, 241, 0.28), transparent 55%),
+                  radial-gradient(circle at 80% 85%, rgba(34, 211, 238, 0.22), transparent 55%),
+                  #050811;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      transition: opacity 0.35s ease;
+    }
+    #splash.hide {
+      opacity: 0;
+      pointer-events: none;
+    }
+    .logo-box {
+      width: 68px;
+      height: 68px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, #6366F1, #22D3EE);
+      color: #fff;
+      font-size: 32px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 14px 32px rgba(99, 102, 241, 0.38);
+    }
+    .splash-title {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+    }
+    .spinner {
+      width: 24px;
+      height: 24px;
+      border: 3px solid rgba(255, 255, 255, 0.16);
+      border-top-color: #22D3EE;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    #installBanner {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 60;
+      background: rgba(16, 22, 36, 0.94);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 99px;
+      padding: 8px 10px 8px 16px;
+      display: none;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.6);
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    #installBanner button.install-go {
+      background: linear-gradient(135deg, #6366F1, #22D3EE);
+      color: #fff;
+      border: none;
+      padding: 7px 14px;
+      border-radius: 99px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    #installBanner button.install-close {
+      background: transparent;
+      border: none;
+      color: #94A3B8;
+      font-size: 16px;
+      cursor: pointer;
+      padding: 0 6px;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="splash">
+    <div class="logo-box">한</div>
+    <div class="splash-title">Korean Dictionary</div>
+    <div class="spinner" id="splashSpinner"></div>
+    <div id="splashMsg" style="font-size:12.5px;color:#94A3B8;text-align:center;padding:0 20px;">Loading...</div>
+  </div>
+
+  <div id="installBanner">
+    <span>📲 App එක Install කරගන්න</span>
+    <button type="button" class="install-go" id="installBtn">Install</button>
+    <button type="button" class="install-close" id="dismissInstallBtn">✕</button>
+  </div>
+
+  <iframe
+    id="appFrame"
+    allow="clipboard-write; autoplay"
+    referrerpolicy="no-referrer-when-downgrade">
+  </iframe>
+
+  <script>
+    // 👇 ඔබේ Google Apps Script Web App URL එක පහත උද්ධෘත ("") ඇතුළට Paste කරන්න
+    const APPS_SCRIPT_URL = "ඔබේ_WEB_APP_URL_එක_මෙතැනට_PASTE_කරන්න";
+
+    const frame = document.getElementById('appFrame');
+    const splash = document.getElementById('splash');
+
+    if (!APPS_SCRIPT_URL || APPS_SCRIPT_URL.indexOf('http') !== 0) {
+      document.getElementById('splashSpinner').style.display = 'none';
+      document.getElementById('splashMsg').textContent = '⚠️ කරුණාකර index.html හි APPS_SCRIPT_URL ස්ථානයට ඔබේ Web App Link එක ඇතුළත් කරන්න.';
+    } else {
+      frame.src = APPS_SCRIPT_URL;
+      frame.addEventListener('load', () => {
+        splash.classList.add('hide');
+        setTimeout(() => { splash.style.display = 'none'; }, 400);
+      });
+      // Fallback hide after 4.5s in case load event is delayed
+      setTimeout(() => {
+        splash.classList.add('hide');
+      }, 4500);
+    }
+
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+
+    let deferredPrompt = null;
+    const banner = document.getElementById('installBanner');
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      banner.style.display = 'flex';
+    });
+
+    document.getElementById('installBtn').addEventListener('click', async () => {
+      if (!deferredPrompt) return;
+      deferredPrompt.prompt();
+      await deferredPrompt.userChoice;
+      deferredPrompt = null;
+      banner.style.display = 'none';
+    });
+
+    document.getElementById('dismissInstallBtn').addEventListener('click', () => {
+      banner.style.display = 'none';
+    });
+  </script>
+</body>
+</html>
